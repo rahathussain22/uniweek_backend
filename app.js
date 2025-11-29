@@ -21,4 +21,7 @@ app.get('/', async(req,res)=>{
 
 import { userRouter } from "./src/route/auth.route.js";
 app.use('/auth', userRouter)
+
+import { societyRouter } from "./src/route/society.route.js";
+app.use('/society', societyRouter)
 export default app

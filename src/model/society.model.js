@@ -2,7 +2,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import { Admin } from "./admin.model.js";
-const adminSchema = new mongoose.Schema(
+const societySchema = new mongoose.Schema(
     {
         name:
         {
@@ -27,7 +27,12 @@ const adminSchema = new mongoose.Schema(
         createdBy:{
             type: mongoose.Types.ObjectId,
             ref: 'Admin'
-        }
+        },
+       competition: {
+        type: [String], // Array of strings
+        default: []
+    },
+
 
     },
     {
@@ -37,16 +42,4 @@ const adminSchema = new mongoose.Schema(
     
 );
 
-
-// instance method to compare password
-adminSchema.methods.isPasswordCorrect = async function (plain) {
-    return bcrypt.compare(plain, this.password);
-};
-
-// instance method to compare refresh token (plain vs hashed)
-adminSchema.methods.isRefreshTokenValid = async function (plainRefreshToken) {
-    if (!this.refreshToken) return false;
-    return bcrypt.compare(plainRefreshToken, this.refreshToken);
-};
-
-export const Admin = mongoose.model("Admin", adminSchema);
+export const Society = mongoose.model("Society", societySchema);
